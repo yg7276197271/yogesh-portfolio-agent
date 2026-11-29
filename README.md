@@ -4,7 +4,14 @@ A LangGraph agent behind the chat box on the portfolio site (`E:\yogesh-portfoli
 
 - `app/agent.py`: ReAct agent (`create_react_agent`) with an `InMemorySaver` checkpointer, one `thread_id` per visitor.
 - `app/tools.py`: `search_portfolio` (FAISS RAG), `match_job_description`, `get_contact_details`. All read-only, public data only.
-- `app/main.py`: FastAPI. `POST /chat` streams server-sent events (`tool`, `token`, `done`, `error`). CORS, per-IP and daily limits.
+- `app/main.py`: FastAPI. `POST /chat` streams server-sent events (`tool`, `token`, `extras`, `done`, `error`) and takes a
+  `persona` (visitor, recruiter, engineer). `POST /fit` returns a structured job-fit report. CORS, per-IP and daily limits.
+- `app/extras.py`: follow-up question chips (structured output) and the spotlight project (taken from the answer's links).
+- `app/fit.py`: job-fit scorecard. Matches, gaps and evidence links come from the keyword analysis; the model only writes
+  the verdict, summary and talking points.
+- `app/mcp_server.py`: the portfolio as an MCP server at `/mcp` (streamable HTTP, stateless, read-only). Tools:
+  `get_profile`, `get_experience`, `search_portfolio`, `match_job`, `get_system_design`, `get_contact`.
+  Connect: `claude mcp add --transport http yogesh-portfolio https://yogesh-portfolio-agent.onrender.com/mcp`.
 - `app/data/`: `knowledge.json` (extracted from the site's `index.html`) and `faiss_index/`.
 
 ## Run locally
