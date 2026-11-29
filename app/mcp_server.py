@@ -3,7 +3,7 @@ Read-only, public data. Served over streamable HTTP at /mcp."""
 from mcp.server.fastmcp import FastMCP
 from mcp.server.transport_security import TransportSecuritySettings
 
-from .tools import K, analyze_jd, contact_text, format_analysis, search_text
+from .tools import K, analyze_jd, career_overview_text, contact_text, format_analysis, search_text
 
 mcp = FastMCP(
     "Yogesh Joshi portfolio",
@@ -30,9 +30,7 @@ def get_experience(company: str = "") -> str:
     a one-line summary of every role."""
     projects = K["PROJECTS"]
     if not company.strip():
-        return "\n".join(
-            f"- {p['name']} ({p['period']}, {p['role']}): {p['summary']}" for p in projects.values()
-        )
+        return career_overview_text()
     q = company.strip().lower()
     for key, p in projects.items():
         if q in (key, p["name"].lower()) or q in p["name"].lower() or q in p.get("client", "").lower():

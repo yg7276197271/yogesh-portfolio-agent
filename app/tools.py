@@ -82,6 +82,24 @@ def search_portfolio(query: str) -> str:
     return search_text(query)
 
 
+def career_overview_text() -> str:
+    """Every role, newest first, so broad questions never depend on search ranking."""
+    lines = []
+    for key, p in K["PROJECTS"].items():  # the site lists them newest first
+        client = f" ({p['client']})" if p.get("client") else ""
+        now = " [CURRENT ROLE]" if p.get("current") else ""
+        wins = "; ".join(f"{a} {b}" for a, b in p["wins"])
+        lines.append(f"- [{p['name']}{client}](#/work/{key}){now}: {p['role']}, {p['period']}. {p['summary']} Highlights: {wins}.")
+    return "Career, newest first:\n" + "\n".join(lines)
+
+
+@tool
+def get_career_overview() -> str:
+    """List ALL of Yogesh's employers and roles, newest first, with dates, summary and headline results. Use this for
+    broad questions such as 'tell me his experience', 'career summary', 'where has he worked' or 'who is he'."""
+    return career_overview_text()
+
+
 @tool
 def match_job_description(job_description: str) -> str:
     """Compare a pasted job description with Yogesh's documented experience. Returns the skills that match
@@ -96,4 +114,4 @@ def get_contact_details() -> str:
     return contact_text()
 
 
-TOOLS = [search_portfolio, match_job_description, get_contact_details]
+TOOLS = [get_career_overview, search_portfolio, match_job_description, get_contact_details]

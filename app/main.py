@@ -25,7 +25,7 @@ from .mcp_server import mcp  # noqa: E402
 
 ALLOWED = [o.strip() for o in os.getenv("ALLOWED_ORIGINS", "https://yg7276197271.github.io").split(",") if o.strip()]
 MAX_CHARS = 4000  # a pasted job description is the longest legitimate input
-TOOL_LABELS = {"search_portfolio": "Searching the portfolio", "match_job_description": "Comparing with the job description",
+TOOL_LABELS = {"get_career_overview": "Reading the career overview", "search_portfolio": "Searching the portfolio", "match_job_description": "Comparing with the job description",
                "get_contact_details": "Looking up contact details"}
 
 
