@@ -1,0 +1,1222 @@
+{
+ "PROFILE": {
+  "email": "yogesh.joshi1024@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/yogeshjoshisoftwareengineer"
+ },
+ "PROJECTS": {
+  "qualys": {
+   "name": "Qualys",
+   "short": "QL",
+   "domain": "Cybersecurity platform",
+   "current": true,
+   "role": "Software Engineer Team Lead",
+   "period": "Mar 2026 – Present",
+   "place": "Pune, India",
+   "tagline": "Security at scale, served fast.",
+   "summary": "Breaking a legacy monolith into cloud-native microservices, with search and caching built for millions of asset records.",
+   "stack": [
+    "Java 17",
+    "Spring Boot",
+    "Kafka",
+    "Redis",
+    "Caffeine",
+    "Elasticsearch",
+    "React.js"
+   ],
+   "contribution": "Lead the engineering team: redesign service boundaries, set coding and review standards, mentor engineers and own performance work end to end.",
+   "overview": [
+    "Leading the move from a legacy monolith to distributed, cloud-native microservices with independent scaling and fault isolation, so a failure in one area no longer takes the platform down.",
+    "Service-to-service traffic moved from synchronous REST to Kafka-based asynchronous messaging, and read-heavy paths got a two-level cache and purpose-built search."
+   ],
+   "scope": [
+    "Redesigned the monolith into microservices, cutting production outages from 4 a month to 1.",
+    "Replaced synchronous REST between services with Kafka messaging, lifting throughput 2.5×.",
+    "Added a two-level cache (Spring Caffeine in-process, Redis distributed) with per-data-type TTL and eviction: read APIs from ~450 ms to ~90 ms.",
+    "Moved asset documents to Elasticsearch with tuned queries: search from ~3 s to under 500 ms.",
+    "Built an inverted index with bitmap lookups across millions of records: filters from ~8 s to under 300 ms.",
+    "Built React.js pages and components for 4–5 customer-facing features on Spring Boot REST APIs."
+   ],
+   "leadership": [
+    "Embedded security review in design and code review: late-stage findings from 8–10 to 2–3 per release.",
+    "Coding standards, architecture docs and structured mentoring: onboarding from 6–8 weeks to under 4."
+   ],
+   "wins": [
+    [
+     "4 → 1",
+     "outages a month"
+    ],
+    [
+     "2.5×",
+     "throughput"
+    ],
+    [
+     "450 → 90 ms",
+     "read API latency"
+    ],
+    [
+     "8 s → 300 ms",
+     "filtered search"
+    ]
+   ],
+   "flow": [
+    "React UI",
+    "Spring Boot services",
+    "Kafka event bus",
+    "Redis + Elasticsearch"
+   ]
+  },
+  "citi": {
+   "name": "Citibank",
+   "short": "CB",
+   "domain": "Banking",
+   "client": "via LTIMindtree",
+   "role": "Senior Software Specialist",
+   "period": "May 2025 – Mar 2026",
+   "place": "Pune, India",
+   "tagline": "Banking services, hardened.",
+   "summary": "Securing and speeding up banking microservices: OAuth2/JWT, Vault-managed secrets and a faster CI/CD path to production.",
+   "stack": [
+    "Spring Security",
+    "OAuth2 / JWT",
+    "HashiCorp Vault",
+    "Docker",
+    "Kubernetes",
+    "Angular"
+   ],
+   "contribution": "Owned security hardening and delivery speed for three banking microservices and their Angular front end.",
+   "overview": [
+    "Worked for Citibank through LTIMindtree on microservices that had to pass the bank's VAPT and penetration-testing gates.",
+    "The focus was closing security findings, making releases predictable and speeding up the Angular front end."
+   ],
+   "scope": [
+    "Secured 40+ REST endpoints across 3 microservices with Spring Security OAuth2/JWT, closing 5 access-control findings from the bank's pentest.",
+    "Moved 10 hard-coded DB credentials to HashiCorp Vault with per-service policies: secret audit findings from 6 to 0.",
+    "Re-architected CI/CD with Docker, Kubernetes and parallel tests: deployment turnaround from 9 days to 5.",
+    "Built 1:1 production-parity staging and code-review gates: critical bugs from 7 to 2–3 a quarter.",
+    "Angular OnPush change detection and lazy loading: page load from 5 s to under 2 s, plus a reusable component library saving 2–3 days per feature."
+   ],
+   "leadership": [],
+   "wins": [
+    [
+     "9 → 5 days",
+     "deploy turnaround"
+    ],
+    [
+     "40+",
+     "endpoints secured"
+    ],
+    [
+     "6 → 0",
+     "secret findings"
+    ],
+    [
+     "5 s → 2 s",
+     "page load"
+    ]
+   ],
+   "flow": [
+    "Angular app",
+    "OAuth2 / JWT gateway",
+    "Spring microservices",
+    "Vault + Kubernetes"
+   ]
+  },
+  "fis": {
+   "name": "FIS Global",
+   "short": "FIS",
+   "domain": "Fintech · GETPAID",
+   "role": "Senior Software Specialist · Technical Lead",
+   "period": "Oct 2019 – May 2025",
+   "place": "Pune, India",
+   "tagline": "Receivables, reconciled automatically.",
+   "summary": "A serverless invoice pipeline on AWS, Kafka transaction integrity and a healthier, faster team.",
+   "stack": [
+    "Java",
+    "AWS Lambda",
+    "Amazon S3",
+    "Kafka",
+    "SQL Server",
+    "Oracle"
+   ],
+   "contribution": "Technical Lead on GETPAID: designed the invoice pipeline and Kafka reconciliation, and ran design reviews and mentoring for the team.",
+   "overview": [
+    "Nearly six years on FIS's GETPAID receivables product, growing from engineer to Technical Lead.",
+    "Work spanned AWS serverless processing, transaction integrity on Kafka, database performance and the team itself."
+   ],
+   "scope": [
+    "Event-driven serverless invoice pipeline on AWS Lambda and S3 that ingests and organises scanned invoices by date and vendor: processing from 6–8 hours to 2–3.",
+    "Idempotency keys and reconciliation checks on Kafka transaction messaging, removing about $25K a month of manual reconciliation.",
+    "Async processing, connection pooling and back-pressure in the data-access layer: transaction latency from 1.8 s to 650 ms.",
+    "Slow SQL optimised and logging and exception handling standardised: SLA compliance at 99.5%."
+   ],
+   "leadership": [
+    "Mandatory design and code reviews plus root-cause analysis: CSAT from 74 to 90.",
+    "Structured mentorship and code-ownership rotation with HR: attrition from 24% to 10%.",
+    "Star Performer Award (2023) and Employee of the Month (2022)."
+   ],
+   "wins": [
+    [
+     "6–8 h → 2–3 h",
+     "invoice processing"
+    ],
+    [
+     "$25K/mo",
+     "manual work removed"
+    ],
+    [
+     "1.8 s → 650 ms",
+     "transaction latency"
+    ],
+    [
+     "74 → 90",
+     "CSAT"
+    ]
+   ],
+   "flow": [
+    "Scanned invoice → S3",
+    "Lambda trigger",
+    "Sort by date & vendor",
+    "Kafka → ledger"
+   ]
+  },
+  "tcs": {
+   "name": "TCS",
+   "short": "TCS",
+   "domain": "Banking payments",
+   "role": "Senior Software Engineer",
+   "period": "Dec 2014 – Jun 2019",
+   "place": "Mumbai, India",
+   "tagline": "Payments that settle on time.",
+   "summary": "Automating NEFT, IMPS, merchant and settlement workflows, and standardising bank APIs.",
+   "stack": [
+    "Java",
+    "Quartz Scheduler",
+    "AKANA API platform",
+    "Oracle"
+   ],
+   "contribution": "Built the scheduled payment workflows and the API standards partners integrated against.",
+   "overview": [
+    "Four and a half years on banking payment systems, where on-time settlement and clean integrations are the whole job."
+   ],
+   "scope": [
+    "Automated NEFT, IMPS, merchant and settlement workflows with Quartz Scheduler: on-time settlement from 75% to 96%.",
+    "Standardised API design, authentication and documentation on AKANA: client integration tickets from ~12 to 4 a month."
+   ],
+   "leadership": [],
+   "wins": [
+    [
+     "75% → 96%",
+     "on-time settlement"
+    ],
+    [
+     "12 → 4",
+     "integration tickets/mo"
+    ]
+   ],
+   "flow": [
+    "Bank channels",
+    "NEFT / IMPS jobs",
+    "Quartz scheduler",
+    "Settlement + AKANA APIs"
+   ]
+  }
+ },
+ "NOTES": [
+  {
+   "id": "two-level-cache",
+   "title": "Put the cache next to the read",
+   "tags": [
+    "Caching",
+    "Performance",
+    "SpringBoot"
+   ],
+   "body": "One cache layer is rarely enough for read-heavy APIs. Caffeine in-process answers the hottest keys in microseconds; Redis behind it stops a cold pod from stampeding the database. Tune TTL and eviction per data type — reference data and user state do not age at the same speed.",
+   "takeaway": "Two levels, per-type TTLs: ~450 ms → ~90 ms on our read paths."
+  },
+  {
+   "id": "idempotent-kafka",
+   "title": "Exactly-once is a design choice, not a broker setting",
+   "tags": [
+    "Kafka",
+    "Fintech",
+    "DistributedSystems"
+   ],
+   "body": "Redelivery will happen. For money movement, every message carries an idempotency key and the consumer records what it has applied. Pair it with a reconciliation check that flags drift instead of asking people to find it.",
+   "takeaway": "Idempotency keys + automated reconciliation replaced ~$25K/month of manual checks."
+  },
+  {
+   "id": "bitmap-index",
+   "title": "Filters should be bitwise, not scans",
+   "tags": [
+    "Search",
+    "DataStructures",
+    "Performance"
+   ],
+   "body": "When users stack filters across millions of records, an inverted index with a bitmap per value turns each filter into an AND/OR over bit sets. Elasticsearch handles free-text; the bitmaps handle the facets.",
+   "takeaway": "Facet filtering went from ~8 s to under 300 ms."
+  },
+  {
+   "id": "async-between-services",
+   "title": "Synchronous chains fail together",
+   "tags": [
+    "Microservices",
+    "Kafka",
+    "Reliability"
+   ],
+   "body": "A call chain of five REST services has the availability of its weakest link and the latency of all five. Moving service-to-service work onto Kafka lets each service scale and fail on its own.",
+   "takeaway": "Async messaging gave 2.5× throughput and fewer cascading outages."
+  },
+  {
+   "id": "secrets-vault",
+   "title": "Secrets don't belong in config files",
+   "tags": [
+    "Security",
+    "Vault",
+    "DevSecOps"
+   ],
+   "body": "Hard-coded credentials survive every refactor until an audit finds them. Moving them to HashiCorp Vault with a policy per service means each service can read only what it needs, and rotation stops being a release.",
+   "takeaway": "Hard-coded-secret audit findings went from 6 to 0."
+  },
+  {
+   "id": "security-shift-left",
+   "title": "Security review belongs in the design meeting",
+   "tags": [
+    "Security",
+    "EngineeringLeadership"
+   ],
+   "body": "Findings raised a week before release are expensive. Bringing security questions into architecture discussions and code review moves them to the point where a fix is a whiteboard change.",
+   "takeaway": "Late-stage security findings dropped from 8–10 to 2–3 per release."
+  },
+  {
+   "id": "onboarding",
+   "title": "Onboarding is an architecture problem",
+   "tags": [
+    "Mentoring",
+    "EngineeringLeadership"
+   ],
+   "body": "If a new engineer needs two months to ship, the system is under-documented. Coding standards, short architecture docs and a named mentor turn tribal knowledge into something you can read.",
+   "takeaway": "Onboarding went from 6–8 weeks to under 4."
+  }
+ ],
+ "HLD": {
+  "ticketing": {
+   "name": "Ticketmaster",
+   "like": "Ticket booking",
+   "src": "ticketmaster",
+   "scale": "10M users hitting one event · reads outnumber writes 100:1",
+   "summary": "No double bookings, seat holds that expire on their own, and a waiting room for the biggest on-sales.",
+   "tags": [
+    "Redis lock",
+    "Postgres",
+    "Elasticsearch",
+    "CDC",
+    "SSE"
+   ],
+   "flow": [
+    [
+     "Virtual waiting queue (hot events)"
+    ],
+    [
+     "Booking service · reserve → confirm"
+    ],
+    [
+     "Redis seat lock · TTL",
+     "Postgres · tickets & bookings"
+    ],
+    [
+     "CDC → Elasticsearch search"
+    ]
+   ],
+   "decisions": [
+    [
+     "Hold seats with a TTL lock",
+     "A status column plus a cron job to release seats misses edge cases. A Redis lock with an expiry frees the seat by itself, and Postgres keeps the final booking consistent."
+    ],
+    [
+     "Cache what rarely changes, scale reads wide",
+     "Event, venue and performer data barely changes, so cache it hard and keep the stateless event service horizontally scaled behind a load balancer."
+    ],
+    [
+     "Let people in gradually",
+     "For mega events, users wait in a virtual queue and are admitted in batches, so the seat map and booking path never get the full stampede."
+    ],
+    [
+     "Search through Elasticsearch",
+     "Postgres stays the source of truth. CDC keeps an Elasticsearch index in sync for fast text, date and location search, with frequent queries cached."
+    ]
+   ],
+   "tradeoff": [
+    "SSE for live seat updates vs a waiting room",
+    "Pushing seat changes to everyone is fine for normal events but does not survive a huge on-sale. Controlling how many people are inside matters more than updating all of them."
+   ],
+   "link": null
+  },
+  "whatsapp": {
+   "name": "WhatsApp",
+   "like": "Chat messaging",
+   "src": "whatsapp",
+   "scale": "Billions of users · groups up to 100 · offline delivery for 30 days",
+   "summary": "Real-time delivery over WebSockets, messages that wait for offline users, and routing across many chat servers.",
+   "tags": [
+    "WebSocket",
+    "Redis Pub/Sub",
+    "DynamoDB",
+    "S3",
+    "Push"
+   ],
+   "flow": [
+    [
+     "Client · WebSocket"
+    ],
+    [
+     "Chat servers (stateful connections)"
+    ],
+    [
+     "Redis Pub/Sub · routing",
+     "DynamoDB · chats, messages, inbox"
+    ],
+    [
+     "S3 pre-signed media · push notifications"
+    ]
+   ],
+   "decisions": [
+    [
+     "Keep media out of the message path",
+     "The client uploads to blob storage with a pre-signed URL and sends only a link in the message. Storing attachments in the database or pushing them through chat servers wastes both."
+    ],
+    [
+     "Route between servers with pub/sub",
+     "Hashing users onto chat servers works but makes scaling painful. With Redis Pub/Sub, each server subscribes for the users it holds and any server can publish to them."
+    ],
+    [
+     "Inbox per device for offline delivery",
+     "Each message is written to the recipient's inbox, and removed once the client acknowledges it. Multiple devices get their own rows."
+    ],
+    [
+     "Do not trust TCP to detect dead connections",
+     "App-level heartbeats find broken sockets quickly. Per-chat sequence numbers, carried on the heartbeat, let a client spot a gap and refetch."
+    ]
+   ],
+   "tradeoff": [
+    "Pub/Sub is fire-and-forget",
+    "Redis can drop a message, so delivery cannot depend on it alone. The inbox plus sequence numbers make the system recover from lost messages instead of preventing every loss."
+   ],
+   "link": null
+  },
+  "instagram": {
+   "name": "Instagram",
+   "like": "Photo & video sharing",
+   "src": "instagram",
+   "scale": "500M daily users · photos up to 8 MB, videos up to 4 GB · feed under 500 ms",
+   "summary": "Precomputed feeds for fast reads, chunked uploads straight to storage, and a CDN that serves media close to the viewer.",
+   "tags": [
+    "DynamoDB",
+    "Redis",
+    "S3 multipart",
+    "CDN",
+    "Fan-out"
+   ],
+   "flow": [
+    [
+     "Client"
+    ],
+    [
+     "Post service · Follow service"
+    ],
+    [
+     "DynamoDB · posts, follows",
+     "Redis · precomputed feeds"
+    ],
+    [
+     "S3 multipart upload → CDN delivery"
+    ]
+   ],
+   "decisions": [
+    [
+     "Precompute feeds (fan-out on write)",
+     "Building a feed on read means thousands of queries per refresh for users who follow many accounts. When someone posts, async workers push the post ID into followers' feeds instead."
+    ],
+    [
+     "Hybrid for accounts with huge followings",
+     "Writing a celebrity post to millions of feeds is too costly, so skip them and merge their recent posts at read time."
+    ],
+    [
+     "Upload large media in chunks, directly to storage",
+     "The post call returns a pre-signed multipart upload URL. A storage event, not the client, marks the media as complete."
+    ],
+    [
+     "Serve media from a CDN with optimisation",
+     "Edge caching cuts latency worldwide, and resizing or reformatting per device saves bandwidth."
+    ]
+   ],
+   "tradeoff": [
+    "Fan-out on write vs on read",
+    "Writes get more expensive and storage grows, but reads become a single lookup. For a read-dominated product that is the right trade, as long as Redis feeds are made durable with persistence and failover."
+   ],
+   "link": null
+  },
+  "newsfeed": {
+   "name": "Facebook News Feed",
+   "like": "Social feed",
+   "src": "fb-news-feed",
+   "scale": "Users following thousands of accounts · accounts with millions of followers",
+   "summary": "A feed that stays fast whether you follow 10 people or 10,000, and a post that survives its author being a celebrity.",
+   "tags": [
+    "DynamoDB GSI",
+    "Async workers",
+    "Redis cache",
+    "Cursor paging"
+   ],
+   "flow": [
+    [
+     "Client · cursor pagination"
+    ],
+    [
+     "Feed service"
+    ],
+    [
+     "Follow index · Post index (DynamoDB)",
+     "Precomputed feed store"
+    ],
+    [
+     "Async workers ← post queue",
+     "Replicated post cache"
+    ]
+   ],
+   "decisions": [
+    [
+     "Index the follow graph both ways",
+     "A secondary index flips follower and following so one lookup answers both 'who do I follow' and 'who follows me'."
+    ],
+    [
+     "Precompute feeds with async workers",
+     "A post goes onto a queue and a worker pool writes its ID into every follower's feed. Blasting synchronous requests at the database does not hold up."
+    ],
+    [
+     "Hybrid feeds for celebrities",
+     "Skip fan-out for huge accounts. The feed service merges the precomputed feed with their recent posts at read time."
+    ],
+    [
+     "Spread hot posts across cache copies",
+     "A viral post can overload one cache key, so store several copies under suffixed keys and read from a random one."
+    ]
+   ],
+   "tradeoff": [
+    "Fan-out cost vs read-time merging",
+    "Precomputing makes reads cheap but multiplies writes. A follower-count threshold decides which accounts get fanned out and which get merged on read."
+   ],
+   "link": null
+  },
+  "tinder": {
+   "name": "Tinder",
+   "like": "Dating app",
+   "src": "tinder",
+   "scale": "20M daily users · ~100 swipes each per day · stack in under 300 ms",
+   "summary": "Swipes that never miss a mutual match, and a stack of profiles that is fast, nearby and never repeats.",
+   "tags": [
+    "Cassandra",
+    "Redis",
+    "Elasticsearch",
+    "Bloom filter",
+    "Push"
+   ],
+   "flow": [
+    [
+     "Client"
+    ],
+    [
+     "Profile service",
+     "Swipe service"
+    ],
+    [
+     "Postgres + Elasticsearch · profiles",
+     "Cassandra or Redis · swipes"
+    ],
+    [
+     "Match → push notification (APNs/FCM)"
+    ]
+   ],
+   "decisions": [
+    [
+     "Make mutual swipes consistent",
+     "If two people swipe on each other at the same moment, eventually consistent replicas can each miss the other's swipe and no match fires. Keep both directions of a pair together and update atomically, in one partition or with Redis."
+    ],
+    [
+     "Build the stack from precomputed results plus a live index",
+     "A pure precompute goes stale when someone moves or changes preferences. An indexed geo query alone is slow. Combining both gives speed and freshness."
+    ],
+    [
+     "Never repeat a profile",
+     "Keep a per-user cache of already-swiped IDs, with a Bloom filter for cheap membership tests, instead of querying the swipe store on every request."
+    ],
+    [
+     "Notify on match",
+     "The second swiper sees the match instantly, and the first gets a push notification."
+    ]
+   ],
+   "tradeoff": [
+    "Cassandra writes vs consistency",
+    "Cassandra handles the swipe volume but is eventually consistent. Using single-partition transactions, or Redis for atomic checks, fixes the match race without giving up the write throughput."
+   ],
+   "link": null
+  },
+  "youtube": {
+   "name": "YouTube",
+   "like": "Video streaming",
+   "src": "youtube",
+   "scale": "1M uploads and 100M views a day · videos of tens of GB",
+   "summary": "Resumable uploads, video turned into small multi-quality segments, and adaptive streaming from a CDN.",
+   "tags": [
+    "S3 multipart",
+    "Transcoding",
+    "HLS / DASH",
+    "CDN",
+    "Adaptive bitrate"
+   ],
+   "flow": [
+    [
+     "Client · resumable chunked upload"
+    ],
+    [
+     "Video service · metadata DB"
+    ],
+    [
+     "Blob storage → processing pipeline (segment, transcode)"
+    ],
+    [
+     "Segments + manifest → CDN → adaptive player"
+    ]
+   ],
+   "decisions": [
+    [
+     "Upload directly, in resumable chunks",
+     "Pre-signed multipart uploads send big files straight to storage. A dropped connection resumes at the last chunk instead of restarting."
+    ],
+    [
+     "Store video as small segments at several qualities",
+     "A processing pipeline cuts the original into short segments and transcodes each into multiple resolutions. A manifest lists them."
+    ],
+    [
+     "Adaptive bitrate streaming",
+     "The player downloads one segment at a time and picks the quality to match its current bandwidth, so playback survives a slow network."
+    ],
+    [
+     "CDN for delivery, scale processing on load",
+     "Popular segments are cached near viewers. Processing workers scale out on queue depth or CPU."
+    ]
+   ],
+   "tradeoff": [
+    "Storing many renditions",
+    "Keeping each video in several qualities costs storage and processing time, but it is what makes playback smooth on weak connections and avoids transcoding at watch time."
+   ],
+   "link": null
+  },
+  "livecomments": {
+   "name": "Facebook Live Comments",
+   "like": "Real-time comments",
+   "src": "fb-live-comments",
+   "scale": "Millions of concurrent viewers · thousands of comments a second per video · under 200 ms",
+   "summary": "Comments that appear almost instantly for every viewer, a scrollable history, and fan-out that survives a viral stream.",
+   "tags": [
+    "SSE",
+    "DynamoDB",
+    "Pub/Sub",
+    "Dispatcher",
+    "Cursor paging"
+   ],
+   "flow": [
+    [
+     "Commenter · POST comment"
+    ],
+    [
+     "Comment service → DynamoDB"
+    ],
+    [
+     "Partitioned pub/sub or dispatcher"
+    ],
+    [
+     "Realtime servers · SSE to viewers"
+    ]
+   ],
+   "decisions": [
+    [
+     "Page history with a cursor",
+     "Offset paging breaks on a feed that keeps growing, since new comments shift every offset. A cursor from the last comment ID stays stable."
+    ],
+    [
+     "Use SSE rather than WebSockets",
+     "Viewers only receive comments, so one-way server push over plain HTTP is simpler and lighter."
+    ],
+    [
+     "Stop every server from handling every comment",
+     "With naive pub/sub, every realtime server processes all comments. Partition channels by video and keep viewers of the same video on the same servers, or use a dispatcher that knows which server holds which viewers."
+    ],
+    [
+     "Recover from disconnects",
+     "The client tracks the last event ID it saw and resumes from there on reconnect."
+    ]
+   ],
+   "tradeoff": [
+    "Pub/sub vs a dispatcher service",
+    "Pub/sub is easy to start with. A dispatcher gives exact routing, at the cost of keeping a live map of servers and videos. For extreme streams, show a sampled subset or serve snapshots through a CDN."
+   ],
+   "link": null
+  },
+  "rides": {
+   "name": "Uber",
+   "like": "Ride hailing",
+   "src": "uber",
+   "scale": "Match within a minute · 100K ride requests from one spot",
+   "summary": "Fast nearby-driver search, one offer per driver at a time, and matching that survives a stadium emptying.",
+   "tags": [
+    "Redis GEO",
+    "Distributed lock",
+    "Queues",
+    "Geo-sharding"
+   ],
+   "flow": [
+    [
+     "Driver app · adaptive updates",
+     "Rider app"
+    ],
+    [
+     "Location service → Redis GEO",
+     "Ride service · fares"
+    ],
+    [
+     "Matching service ← regional queue"
+    ],
+    [
+     "Driver lock (TTL) → push offer"
+    ]
+   ],
+   "decisions": [
+    [
+     "Keep driver locations in an in-memory geo store",
+     "Constant location writes would crush a regular database. An in-memory geospatial index handles the writes and answers 'who is nearby' quickly."
+    ],
+    [
+     "Reduce updates at the source",
+     "The driver app sends updates less often when parked or idle, and more often when moving, cutting load without losing accuracy."
+    ],
+    [
+     "Offer a ride to one driver at a time",
+     "A distributed lock with a short TTL stops several requests being sent to the same driver, and frees the driver automatically if no reply comes."
+    ],
+    [
+     "Queue requests and scale the matchers",
+     "A queue, partitioned by region, absorbs surges so no request is dropped. Delayed retries, or a durable workflow, move on when a driver does not respond."
+    ]
+   ],
+   "tradeoff": [
+    "Lock with a TTL vs a status column",
+    "A status in the database needs manual timeout handling and is easy to get wrong. A TTL lock expires on its own, which makes the no-reply case simple."
+   ],
+   "link": null
+  },
+  "payment": {
+   "name": "Payment system",
+   "like": "Stripe-style payments",
+   "src": "payment-system",
+   "scale": "10K transactions a second · money must never be lost or double-charged",
+   "summary": "Card data that never touches the merchant, signed requests, and reconciliation driven by events instead of guesses.",
+   "tags": [
+    "Kafka",
+    "CDC",
+    "Postgres",
+    "HSM",
+    "Webhooks"
+   ],
+   "flow": [
+    [
+     "Merchant page + SDK iframe",
+     "Payment API (signed)"
+    ],
+    [
+     "Transactions DB · sharded by merchant"
+    ],
+    [
+     "CDC → event stream"
+    ],
+    [
+     "Reconciliation service",
+     "Card networks"
+    ]
+   ],
+   "decisions": [
+    [
+     "Card data skips the merchant entirely",
+     "An SDK iframe on the merchant page encrypts the card with our public key in the browser. Only our servers, with the private key in an HSM, can read it."
+    ],
+    [
+     "Sign every request, not just key it",
+     "An HMAC signature with a nonce and timestamp lets us reject replayed requests."
+    ],
+    [
+     "Never lose a transaction",
+     "Writes to the database emit change events through CDC into an event stream, giving an immutable audit trail. Running several streams guards against the CDC itself failing."
+    ],
+    [
+     "Record the attempt before calling the network",
+     "Success, failure and timeout each update that record. A reconciliation service resolves timeouts by asking the network and by reading settlement files, instead of assuming failure."
+    ]
+   ],
+   "tradeoff": [
+    "Polling pending payments vs event-driven reconciliation",
+    "A cron job that rechecks pending payments is simple but slow and guesses. Events plus reconciliation use authoritative network data, and the same stream also drives webhooks to merchants."
+   ],
+   "link": [
+    "fis",
+    "This is the same idea I used at FIS: idempotency keys and reconciliation checks on Kafka removed ~$25K/month of manual work."
+   ]
+  }
+ },
+ "LLD": [
+  [
+   "Parking lot",
+   "Strategy · Factory"
+  ],
+  [
+   "Elevator system",
+   "State · Strategy"
+  ],
+  [
+   "Splitwise",
+   "Strategy for split types"
+  ],
+  [
+   "Vending machine",
+   "State"
+  ],
+  [
+   "BookMyShow",
+   "Seat concurrency"
+  ],
+  [
+   "ATM",
+   "State · Chain of Responsibility"
+  ],
+  [
+   "Car rental",
+   "Entity modelling"
+  ],
+  [
+   "Snake & Ladder",
+   "Game loop design"
+  ],
+  [
+   "Tic-Tac-Toe",
+   "Clean OOP"
+  ],
+  [
+   "Cricbuzz",
+   "Observer"
+  ],
+  [
+   "Payment gateway",
+   "Strategy · Retry"
+  ],
+  [
+   "Meeting scheduler",
+   "Interval logic"
+  ]
+ ],
+ "OWN_CODE": [
+  [
+   "LRU & LFU cache",
+   "LinkedHashMap and doubly linked list, O(1) get/put"
+  ],
+  [
+   "Concurrency playground",
+   "Producer–consumer with BlockingQueue, CountDownLatch, CyclicBarrier, deadlock & livelock demos"
+  ]
+ ],
+ "PATTERNS": [
+  "SOLID",
+  "Strategy",
+  "Observer",
+  "Decorator",
+  "Factory",
+  "Abstract Factory",
+  "Builder",
+  "Singleton",
+  "Object Pool",
+  "Adapter",
+  "Bridge",
+  "Composite",
+  "Facade",
+  "Flyweight",
+  "Proxy",
+  "State",
+  "Chain of Responsibility",
+  "Command",
+  "Iterator",
+  "Mediator",
+  "Memento",
+  "Template Method",
+  "Visitor",
+  "Null Object"
+ ],
+ "STUDIED": [
+  [
+   "Distributed systems",
+   [
+    "CAP theorem",
+    "Consistent hashing",
+    "Caching strategies",
+    "Distributed transactions",
+    "Dual-write problem",
+    "2PL & concurrency control",
+    "Thundering herd",
+    "Back-of-envelope estimation",
+    "SQL vs NoSQL"
+   ]
+  ],
+  [
+   "Microservice patterns",
+   [
+    "API gateway",
+    "Service discovery",
+    "Client-side load balancing",
+    "RestClient & Feign",
+    "Circuit breaker",
+    "Retry",
+    "Bulkhead",
+    "Centralised config with refresh scope & Cloud Bus",
+    "Distributed tracing & logging",
+    "Leader–follower scheduler"
+   ]
+  ],
+  [
+   "Event-driven & Kafka",
+   [
+    "Kafka architecture",
+    "Producer idempotency",
+    "Producer & consumer transactions",
+    "Consumer setup & tuning"
+   ]
+  ],
+  [
+   "Spring Boot in depth",
+   [
+    "@Transactional internals",
+    "AOP",
+    "@Async",
+    "Interceptors vs filters",
+    "HATEOAS",
+    "JPA first/second-level cache",
+    "Spring Security: JWT, OAuth2, method security",
+    "Actuator",
+    "Spring AI"
+   ]
+  ],
+  [
+   "Platform & security",
+   [
+    "Redis",
+    "AWS",
+    "Symmetric & asymmetric encryption",
+    "OAuth 2.0 flows",
+    "Common web attacks",
+    "DNS, proxies & service mesh"
+   ]
+  ],
+  [
+   "Modern Java",
+   [
+    "Locks & conditions",
+    "Lock-free concurrency",
+    "Thread pools & Fork-Join",
+    "CompletableFuture",
+    "Virtual threads",
+    "Records, sealed classes, pattern matching",
+    "NIO"
+   ]
+  ],
+  [
+   "Testing",
+   [
+    "JUnit 5: parameterised, dynamic & tagged tests",
+    "Mockito: stubbing, verification, @InjectMocks"
+   ]
+  ]
+ ],
+ "DSA": {
+  "solved": "150+",
+  "profile": "",
+  "repo": "https://github.com/yg7276197271/dsa-java-solutions",
+  "notes": "https://github.com/yg7276197271/backend-engineering-notes",
+  "topics": [
+   "Arrays & two pointers",
+   "Sliding window",
+   "Hashing",
+   "Strings",
+   "Stacks",
+   "Trees",
+   "Heaps / Top-K",
+   "Dynamic programming"
+  ],
+  "breakdown": [
+   [
+    "Dynamic programming",
+    "~27 problems, each as recursion → memoization → tabulation: knapsack, LCS, LIS, edit distance, DP on grids and subsets"
+   ],
+   [
+    "Trees",
+    "25 solutions: iterative and Morris traversals, BST operations, LCA, diameter, max path sum, building a tree from traversals, serialise/deserialise"
+   ],
+   [
+    "Graphs",
+    "BFS/DFS, topological sort, cycle detection, bipartite check, strongly connected components, islands"
+   ],
+   [
+    "Greedy & intervals",
+    "Job sequencing, minimum platforms, N meetings, merge and insert intervals, jump game"
+   ],
+   [
+    "Linked lists, stacks & queues",
+    "19 solutions, including stack and queue implementations"
+   ],
+   [
+    "Arrays, strings & sorting",
+    "~65 problems, plus bubble, insertion, merge, quick and selection sort written from scratch"
+   ]
+  ]
+ },
+ "SKILL_EVIDENCE": {
+  "java": [
+   "qualys",
+   "fis",
+   "tcs"
+  ],
+  "spring": [
+   "qualys",
+   "citi"
+  ],
+  "spring boot": [
+   "qualys",
+   "citi"
+  ],
+  "microservices": [
+   "qualys",
+   "citi"
+  ],
+  "kafka": [
+   "qualys",
+   "fis"
+  ],
+  "redis": [
+   "qualys"
+  ],
+  "caching": [
+   "qualys"
+  ],
+  "elasticsearch": [
+   "qualys"
+  ],
+  "react": [
+   "qualys"
+  ],
+  "angular": [
+   "citi"
+  ],
+  "docker": [
+   "citi"
+  ],
+  "kubernetes": [
+   "citi"
+  ],
+  "ci/cd": [
+   "citi"
+  ],
+  "aws": [
+   "fis"
+  ],
+  "lambda": [
+   "fis"
+  ],
+  "s3": [
+   "fis"
+  ],
+  "serverless": [
+   "fis"
+  ],
+  "oauth2": [
+   "citi"
+  ],
+  "jwt": [
+   "citi"
+  ],
+  "spring security": [
+   "citi"
+  ],
+  "security": [
+   "qualys",
+   "citi"
+  ],
+  "vault": [
+   "citi"
+  ],
+  "sql": [
+   "fis"
+  ],
+  "sql server": [
+   "fis"
+  ],
+  "oracle": [
+   "fis",
+   "tcs"
+  ],
+  "rest": [
+   "qualys",
+   "citi",
+   "tcs"
+  ],
+  "event-driven": [
+   "qualys",
+   "fis"
+  ],
+  "distributed systems": [
+   "qualys"
+  ],
+  "fintech": [
+   "fis"
+  ],
+  "banking": [
+   "citi",
+   "tcs"
+  ],
+  "payments": [
+   "tcs",
+   "fis"
+  ],
+  "team lead": [
+   "qualys",
+   "fis"
+  ],
+  "leadership": [
+   "qualys",
+   "fis"
+  ],
+  "mentoring": [
+   "qualys",
+   "fis"
+  ],
+  "full stack": [
+   "qualys",
+   "citi"
+  ],
+  "hibernate": [],
+  "jpa": [],
+  "elk": [],
+  "ec2": [],
+  "azure": [],
+  "agile": [],
+  "safe": [],
+  "system design": [
+   "lab:payment",
+   "lab:ticketing",
+   "lab:whatsapp",
+   "lab:rides"
+  ],
+  "low level design": [
+   "lab"
+  ],
+  "lld": [
+   "lab"
+  ],
+  "design patterns": [
+   "lab"
+  ],
+  "data structures": [
+   "lab"
+  ],
+  "algorithms": [
+   "lab"
+  ],
+  "websocket": [
+   "lab:whatsapp"
+  ],
+  "websockets": [
+   "lab:whatsapp"
+  ],
+  "sse": [
+   "lab:livecomments"
+  ],
+  "cdn": [
+   "lab:youtube",
+   "lab:instagram"
+  ],
+  "junit": [
+   "lab"
+  ],
+  "mockito": [
+   "lab"
+  ],
+  "circuit breaker": [
+   "lab"
+  ],
+  "resilience4j": [
+   "lab"
+  ],
+  "multithreading": [
+   "lab"
+  ],
+  "concurrency": [
+   "lab"
+  ]
+ },
+ "OTHER_TECH": [
+  "graphql",
+  "terraform",
+  "golang",
+  "python",
+  "kotlin",
+  "node.js",
+  "mongodb",
+  "postgresql",
+  "gcp",
+  "rabbitmq",
+  "cassandra",
+  "scala",
+  "rust",
+  "c#",
+  ".net",
+  "vue",
+  "snowflake",
+  "spark",
+  "airflow",
+  "kubernetes operators",
+  "istio",
+  "datadog",
+  "splunk"
+ ],
+ "SKILL_LABEL": {
+  "ci/cd": "CI/CD",
+  "aws": "AWS",
+  "s3": "S3",
+  "jwt": "JWT",
+  "sql": "SQL",
+  "rest": "REST APIs",
+  "elk": "ELK",
+  "ec2": "EC2",
+  "safe": "SAFe",
+  "jpa": "JPA",
+  "oauth2": "OAuth2",
+  "graphql": "GraphQL",
+  "gcp": "GCP",
+  "mongodb": "MongoDB",
+  "postgresql": "PostgreSQL",
+  "node.js": "Node.js",
+  "c#": "C#",
+  ".net": ".NET",
+  "rabbitmq": "RabbitMQ",
+  "cdn": "CDN",
+  "sse": "SSE",
+  "junit": "JUnit",
+  "websocket": "WebSocket",
+  "websockets": "WebSockets",
+  "lld": "LLD",
+  "resilience4j": "Resilience4j"
+ }
+}
