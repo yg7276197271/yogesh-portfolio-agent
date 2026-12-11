@@ -93,6 +93,50 @@ def career_overview_text() -> str:
     return "Career, newest first:\n" + "\n".join(lines)
 
 
+def lab_overview_text() -> str:
+    """The Lab with explicit depth labels, so 'have you designed / used X?' never depends on search ranking."""
+    hld = K["HLD"]
+    deep = [(k, d) for k, d in hld.items() if d.get("depth") == "deep"]
+    notes = [d["name"] for d in hld.values() if d.get("depth") != "deep"]
+    return (
+        "DEEP-DIVE DESIGNS (he can defend these end to end; the page has the diagram and trade-offs): "
+        + ", ".join(f"[{d['name']}](#/lab/{k})" for k, d in deep)
+        + "\nSTUDY-NOTE DESIGNS (worked through at summary level; practice only, no mastery claim): "
+        + ", ".join(notes)
+        + "\nLOW-LEVEL DESIGN: he wrote his own " + "; ".join(n for n, _ in K["OWN_CODE"])
+        + f". He also practised {len(K['LLD'])} LLD problems ({', '.join(n for n, _ in K['LLD'])}) and {len(K['PATTERNS'])} design patterns, as study notes."
+        + "\nA design not named above is NOT in his portfolio: say so plainly and say he works through new problems live "
+        "with a fixed method based on Hello Interview's Delivery Framework (requirements, core entities, API, "
+        "high-level design, then deep dives and trade-offs; he estimates scale only when it changes the design). Do not write out a design for him and do not describe a design's internals beyond its page."
+    )
+
+
+def building_blocks_text() -> str:
+    prod = [b["n"] for b in K["BLOCKS"] if b["t"] == "prod"]
+    study = [b["n"] for b in K["BLOCKS"] if b["t"] == "study"]
+    return (
+        "BUILDING BLOCKS HE HAS USED IN PRODUCTION WORK: " + ", ".join(prod)
+        + "\nBUILDING BLOCKS STUDIED ONLY (not used in production): " + ", ".join(study)
+        + "\nThis list is about his work experience, not about the contents of any design in the lab."
+    )
+
+
+@tool
+def get_lab_overview() -> str:
+    """The Lab's designs: which ones he can defend end to end, which are study notes, his low-level design work, and
+    his design METHOD (the exact steps), and what to say about a design that is not in the portfolio. Use for 'have you
+    designed X', 'system design', 'LLD', 'what do you practise', 'what is your approach or method for a new design
+    problem' and 'can you defend your Y design'."""
+    return lab_overview_text()
+
+
+@tool
+def get_building_blocks() -> str:
+    """Which system-design building blocks (caching, rate limiting, consistency, sharding, queues and so on) he has
+    used in production versus only studied. Use for 'have you used X in production' or 'do you know X'."""
+    return building_blocks_text()
+
+
 @tool
 def get_career_overview() -> str:
     """List ALL of Yogesh's employers and roles, newest first, with dates, summary and headline results. Use this for
@@ -114,4 +158,4 @@ def get_contact_details() -> str:
     return contact_text()
 
 
-TOOLS = [get_career_overview, search_portfolio, match_job_description, get_contact_details]
+TOOLS = [get_career_overview, get_lab_overview, get_building_blocks, search_portfolio, match_job_description, get_contact_details]

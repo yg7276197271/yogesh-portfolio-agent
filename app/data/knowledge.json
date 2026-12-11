@@ -355,6 +355,7 @@
    "name": "WhatsApp",
    "like": "Chat messaging",
    "src": "whatsapp",
+   "depth": "deep",
    "scale": "Billions of users · groups up to 100 · offline delivery for 30 days",
    "summary": "Real-time delivery over WebSockets, messages that wait for offline users, and routing across many chat servers.",
    "tags": [
@@ -407,6 +408,7 @@
    "name": "Instagram",
    "like": "Photo & video sharing",
    "src": "instagram",
+   "depth": "deep",
    "scale": "500M daily users · photos up to 8 MB, videos up to 4 GB · feed under 500 ms",
    "summary": "Precomputed feeds for fast reads, chunked uploads straight to storage, and a CDN that serves media close to the viewer.",
    "tags": [
@@ -1218,5 +1220,118 @@
   "websockets": "WebSockets",
   "lld": "LLD",
   "resilience4j": "Resilience4j"
+ },
+ "BLOCKS": [
+  {
+   "k": "cache",
+   "n": "Caching",
+   "t": "prod",
+   "e": "Qualys: Caffeine in-process plus Redis shared, with per-type expiry.",
+   "r": "Read APIs from about 450 ms to about 90 ms."
+  },
+  {
+   "k": "ratelimit",
+   "n": "Rate limiting",
+   "t": "prod",
+   "e": "Used in my production work.",
+   "r": "I can walk through the specifics in conversation."
+  },
+  {
+   "k": "consistency",
+   "n": "Consistency",
+   "t": "prod",
+   "e": "Used in my production work.",
+   "r": "I can walk through the specifics in conversation."
+  },
+  {
+   "k": "queue",
+   "n": "Queues and streams",
+   "t": "prod",
+   "e": "Qualys: replaced synchronous REST between services with Kafka messaging.",
+   "r": "2.5× throughput and fewer cascading outages."
+  },
+  {
+   "k": "idem",
+   "n": "Idempotency and reconciliation",
+   "t": "prod",
+   "e": "FIS: idempotency keys and reconciliation checks on Kafka transactions.",
+   "r": "About $25K a month of manual reconciliation removed."
+  },
+  {
+   "k": "search",
+   "n": "Search and indexing",
+   "t": "prod",
+   "e": "Qualys: Elasticsearch plus an inverted bitmap index over millions of records.",
+   "r": "Search from ~3 s to under 500 ms; filters from ~8 s to under 300 ms."
+  },
+  {
+   "k": "sec",
+   "n": "Security and secrets",
+   "t": "prod",
+   "e": "Citibank: OAuth2/JWT on 40+ endpoints, credentials moved to Vault.",
+   "r": "Secret audit findings from 6 to 0."
+  },
+  {
+   "k": "data",
+   "n": "Data-layer performance",
+   "t": "prod",
+   "e": "FIS: async processing, connection pooling and back-pressure.",
+   "r": "Transaction latency from 1.8 s to 650 ms."
+  },
+  {
+   "k": "sched",
+   "n": "Scheduling and batch",
+   "t": "prod",
+   "e": "TCS: Quartz-scheduled NEFT, IMPS and settlement workflows.",
+   "r": "On-time settlement from 75% to 96%."
+  },
+  {
+   "k": "shard",
+   "n": "Sharding and consistent hashing",
+   "t": "study",
+   "e": "Studied through system-design practice, not used in production.",
+   "r": "I can explain the approach and the trade-offs."
+  },
+  {
+   "k": "resil",
+   "n": "Resilience patterns",
+   "t": "study",
+   "e": "Studied: circuit breaker, retry and bulkhead.",
+   "r": "I can explain the approach and the trade-offs."
+  }
+ ],
+ "BLOCK_PROBLEMS": {
+  "Notification service": [
+   "queue",
+   "idem",
+   "sched",
+   "ratelimit",
+   "data"
+  ],
+  "File sync like Dropbox": [
+   "queue",
+   "idem",
+   "consistency",
+   "shard",
+   "sec"
+  ],
+  "Search autocomplete": [
+   "search",
+   "cache",
+   "shard"
+  ],
+  "Checkout and orders": [
+   "idem",
+   "queue",
+   "data",
+   "consistency",
+   "sec"
+  ],
+  "API gateway with throttling": [
+   "ratelimit",
+   "resil",
+   "cache",
+   "sec"
+  ]
  }
 }

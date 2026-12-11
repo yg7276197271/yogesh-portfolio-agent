@@ -3,7 +3,8 @@ Read-only, public data. Served over streamable HTTP at /mcp."""
 from mcp.server.fastmcp import FastMCP
 from mcp.server.transport_security import TransportSecuritySettings
 
-from .tools import K, analyze_jd, career_overview_text, contact_text, format_analysis, search_text
+from .tools import (K, analyze_jd, building_blocks_text, career_overview_text, contact_text, format_analysis,
+                    lab_overview_text, search_text)
 
 mcp = FastMCP(
     "Yogesh Joshi portfolio",
@@ -61,13 +62,19 @@ def get_system_design(name: str = "") -> str:
     as 'whatsapp' or 'ticketmaster' for the key decisions and trade-off."""
     hld = K["HLD"]
     if not name.strip():
-        return "\n".join(f"- {d['name']} ({d['like']}): {d['summary']}" for d in hld.values())
+        return lab_overview_text()
     q = name.strip().lower()
     for key, d in hld.items():
         if q in (key, d["name"].lower()) or q in d["name"].lower() or q in d["like"].lower():
             decisions = "\n".join(f"- {t}: {b}" for t, b in d["decisions"])
             return f"{d['name']} ({d['like']}). Scale: {d['scale']}\n{d['summary']}\nDecisions:\n{decisions}"
     return f"No design matching '{name}'. Available: {', '.join(d['name'] for d in hld.values())}."
+
+
+@mcp.tool()
+def get_building_blocks() -> str:
+    """System-design building blocks he has used in production versus only studied."""
+    return building_blocks_text()
 
 
 @mcp.tool()

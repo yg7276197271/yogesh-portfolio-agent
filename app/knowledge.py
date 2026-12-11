@@ -52,11 +52,30 @@ def build_documents(k: dict | None = None) -> list[Document]:
     for key, d in k["HLD"].items():
         decisions = "\n".join(f"- {t}: {b}" for t, b in d["decisions"])
         trade = f"\nTrade-off - {d['tradeoff'][0]}: {d['tradeoff'][1]}" if d.get("tradeoff") else ""
+        depth = (
+            "Depth: DEEP DIVE. He can defend this design end to end."
+            if d.get("depth") == "deep"
+            else "Depth: study note at summary level (practice only). Do not present it as a design he has deeply mastered."
+        )
         add(
-            f"System design practised: {d['name']} ({d['like']}). Scale: {d['scale']}. {d['summary']}\n"
+            f"System design practised: {d['name']} ({d['like']}). {depth} Scale: {d['scale']}. {d['summary']}\n"
             f"Key tech: {', '.join(d['tags'])}.\nDesign decisions:\n{decisions}{trade}",
             f"lab:{key}", f"#/lab/{key}", f"{d['name']} system design",
         )
+
+    prod = [b for b in k["BLOCKS"] if b["t"] == "prod"]
+    study = [b for b in k["BLOCKS"] if b["t"] == "study"]
+    add(
+        "System-design building blocks. USED IN PRODUCTION WORK:\n"
+        + "\n".join(f"- {b['n']}: {b['e']} {b['r']}" for b in prod)
+        + "\nSTUDIED ONLY (not used in production; say so if asked):\n"
+        + "\n".join(f"- {b['n']}" for b in study)
+        + "\nAny unfamiliar design question breaks into these blocks; he walks through requirements, core entities, "
+        "API, high-level design, then deep dives and trade-offs (Hello Interview's Delivery Framework; he estimates "
+        "scale only when it changes the design). For rate limiting and consistency, "
+        "specifics are not published: say he has used them in production and suggest asking him directly.",
+        "lab:blocks", "#/lab", "Building blocks",
+    )
 
     studied = "\n".join(f"- {area}: {', '.join(topics)}" for area, topics in k["STUDIED"])
     add(
