@@ -24,6 +24,7 @@ from .agent import DEFAULT_PERSONA, PERSONAS, agent, touch_thread  # noqa: E402
 from .extras import spotlight_from, suggest_followups  # noqa: E402
 from .fit import fit_report  # noqa: E402
 from .mcp_server import mcp  # noqa: E402
+from .pitch import write_pitch  # noqa: E402
 
 ALLOWED = [o.strip() for o in os.getenv("ALLOWED_ORIGINS", "https://yg7276197271.github.io").split(",") if o.strip()]
 MAX_CHARS = 4000  # a pasted job description is the longest legitimate input
@@ -56,6 +57,7 @@ class Limiter:
 
 chat_limit = Limiter(int(os.getenv("PER_IP_LIMIT", "15")), int(os.getenv("DAILY_CAP", "400")))
 fit_limit = Limiter(int(os.getenv("FIT_PER_IP_LIMIT", "6")), int(os.getenv("FIT_DAILY_CAP", "150")))
+pitch_limit = Limiter(int(os.getenv("PITCH_PER_IP_LIMIT", "4")), int(os.getenv("PITCH_DAILY_CAP", "100")))  # up to six model calls each
 mcp_limit = Limiter(int(os.getenv("MCP_PER_IP_LIMIT", "90")), int(os.getenv("MCP_DAILY_CAP", "2000")))
 feedback_limit = Limiter(int(os.getenv("FEEDBACK_PER_IP_LIMIT", "30")), int(os.getenv("FEEDBACK_DAILY_CAP", "1000")))
 DAILY_MSG = "The agent has reached today's limit. Please email Yogesh instead."
@@ -180,6 +182,16 @@ async def feedback(body: FeedbackIn, request: Request):
         except Exception as exc:
             print("feedback error:", type(exc).__name__, exc)
     return {"ok": True}
+
+
+@app.post("/pitch")
+async def pitch(body: FitIn, request: Request):
+    pitch_limit.check(_client_ip(request), DAILY_MSG)
+    try:
+        return await write_pitch(body.job_description)
+    except Exception as exc:
+        print("pitch error:", type(exc).__name__, exc)
+        raise HTTPException(502, "The pitch writer hit a problem. Please try again in a moment.")
 
 
 @app.post("/chat")
